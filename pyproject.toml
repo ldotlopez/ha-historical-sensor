@@ -10,22 +10,28 @@ authors = [
   {name = "Luis López", email = "luis@cuarentaydos.com"},
 ]
 readme = "README.md"
-description ="Historical sensors for HomeAssistant"
+description = "Historical sensors for Home Assistant"
+license = "GPL-3.0-or-later"
 license-files = [ "LICENSE" ]
+keywords = ["home-assistant", "homeassistant", "statistics", "sensor", "energy"]
 classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Home Automation",
     "Operating System :: OS Independent",
 ]
 requires-python = ">=3.14"
 
 [project.urls]
-Homepage = "https://github.com/ldotlopez/ha-historical-sensor"
+Homepage = "https://pypi.org/project/homeassistant-historical-sensor/"
 Issues = "https://github.com/ldotlopez/ha-historical-sensor/issues"
 Repository = "https://github.com/ldotlopez/ha-historical-sensor.git"
 
 [build-system]
 requires = [
-    "setuptools>=42",
+    "setuptools>=77",
     "wheel"
 ]
 build-backend = "setuptools.build_meta"

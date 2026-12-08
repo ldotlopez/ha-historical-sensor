@@ -2,16 +2,15 @@
 
 <!-- Code and releases -->
 
-![GitHub Release (latest SemVer including pre-releases)](https://img.shields.io/github/v/release/ldotlopez/ha-historical-sensor?include_prereleases)
-[![CodeQL](https://github.com/ldotlopez/ha-historical-sensor/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/ldotlopez/ha-historical-sensor/actions/workflows/codeql-analysis.yml)
+[![Release](https://img.shields.io/github/v/release/ldotlopez/ha-historical-sensor?include_prereleases)](https://github.com/ldotlopez/ha-historical-sensor/releases)
+[![PyPI](https://img.shields.io/pypi/v/homeassistant-historical-sensor)](https://pypi.org/project/homeassistant-historical-sensor/)
+[![Python versions](https://img.shields.io/pypi/pyversions/homeassistant-historical-sensor)](https://pypi.org/project/homeassistant-historical-sensor/)
+[![License](https://img.shields.io/github/license/ldotlopez/ha-historical-sensor)](LICENSE)
+[![Release workflow](https://github.com/ldotlopez/ha-historical-sensor/actions/workflows/release.yml/badge.svg)](https://github.com/ldotlopez/ha-historical-sensor/actions/workflows/release.yml)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/ambv/black)
 
 <!-- Sponsors -->
-<a href="https://www.buymeacoffee.com/zepolson" target="_blank">
-    <img
-       src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"
-       alt="Buy Me A Coffee" style="height: 30px !important;width: 105px !important;" >
-</a>
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-zepolson-FFDD00?logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/zepolson)
 
 Feed historical statistics into Home Assistant database.
 

@@ -1,40 +1,86 @@
-name: Create Release
+name: Release
 
 on:
   push:
-    tags:
-      - 'v*'
+    tags: ["v*"]
+
+permissions:
+  contents: read
 
 jobs:
-  build-and-release:
+  build:
+    name: Build distribution
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.14"
+
+      - name: Check tag matches version
+        run: |
+          python3 - <<'EOF'
+          import json, os, sys, tomllib
+
+          tag = os.environ["GITHUB_REF_NAME"].removeprefix("v")
+          with open("pyproject.toml", "rb") as fh:
+              project = tomllib.load(fh)["project"]["version"]
+          with open("custom_components/delorian/manifest.json") as fh:
+              manifest = json.load(fh)["version"]
+
+          if not tag == project == manifest:
+              sys.exit(f"::error::tag {tag}, pyproject.toml {project} and manifest.json {manifest} differ")
+          EOF
+
+      - name: Build
+        run: uv build
+
+      - name: Upload dist
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+
+  pypi:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/homeassistant-historical-sensor
+    permissions:
+      id-token: write
+    steps:
+      - name: Download dist
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@release/v1
+
+  release:
+    name: Create GitHub release
+    needs: [build, pypi]
     runs-on: ubuntu-latest
     permissions:
       contents: write
-
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Download dist
+        uses: actions/download-artifact@v8
         with:
-          python-version: '3.x'
-
-      - name: Build package
-        run: |
-          pip install uv
-          uv build
-
-      # This stores the files so the next workflow can find them
-      - name: Upload artifacts for publishing
-        uses: actions/upload-artifact@v4
-        with:
-          name: python-package-distributions
+          name: dist
           path: dist/
 
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+      - name: Create release
+        uses: softprops/action-gh-release@v3
         with:
           files: dist/*
-          tag_name: ${{ github.ref_name }}
           generate_release_notes: true
-          # draft: true # Uncomment this to manual-trigger the publish workflow
