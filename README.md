@@ -118,6 +118,13 @@ async def async_calculate_statistic_data(
     ...
 ```
 
+The library calls `async_update_historical()` when the entity is added and then
+every hour. Set the `UPDATE_INTERVAL` class attribute to change it:
+```python
+class Sensor(HistoricalSensor, SensorEntity):
+    UPDATE_INTERVAL = timedelta(hours=6)
+```
+
 5. Done! Besides other Home Assistant considerations, this is everything
 you need to implement statistics importing into Home Assistant.
 
@@ -178,7 +185,7 @@ A. Return metadata that describes the imported statistic, not the live entity st
 - `source`: usually the integration domain, which the base implementation derives from `entity_id`.
 - `statistic_id`: the external statistic id in `<domain>:<object_id>` format. For `sensor.delorian`, this becomes `sensor:delorian`.
 - `has_sum`: set this to `True` for cumulative counters such as energy, water, or gas.
-- `has_mean`: set this to `True` when average values are meaningful for the statistic.
+- `mean_type`: set this to `StatisticMeanType.ARITHMETIC` when average values are meaningful for the statistic.
 
 The default implementation from `HistoricalSensor` already derives `statistic_id` and `source` from `entity_id`. Override only the fields that describe the measurement itself. For energy sensors, import the unit-class helper explicitly:
 

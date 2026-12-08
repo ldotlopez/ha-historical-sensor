@@ -2,7 +2,7 @@
 
 [project]
 name = "homeassistant-historical-sensor"
-version = "3.0.0a5"
+version = "3.0.0"
 dependencies = [
     "importlib-metadata; python_version >= '3.14'",
 ]
@@ -15,7 +15,7 @@ license = "GPL-3.0-or-later"
 license-files = [ "LICENSE" ]
 keywords = ["home-assistant", "homeassistant", "statistics", "sensor", "energy"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.14",

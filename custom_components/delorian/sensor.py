@@ -24,11 +24,14 @@
 #
 
 import statistics
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from logging import getLogger
-from zoneinfo import ZoneInfo
 
-from homeassistant.components.recorder.models import StatisticData, StatisticMetaData
+from homeassistant.components.recorder.models import (
+    StatisticData,
+    StatisticMeanType,
+    StatisticMetaData,
+)
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import UnitOfEnergy
@@ -58,6 +61,10 @@ class Sensor(
     # SensorEntity: This is a sensor, obvious
     SensorEntity,
 ):
+    # The library default is 1 hour, which suits real data providers. Delorian
+    # uses a dummy source, so it can refresh often to ease debugging.
+    UPDATE_INTERVAL = timedelta(seconds=30)
+
     def __init__(self, *args, device_info: DeviceInfo, **kwargs):
         super().__init__()
 
@@ -119,7 +126,7 @@ class Sensor(
         #
         meta = super().get_statistic_metadata()
         meta["has_sum"] = True
-        meta["has_mean"] = True
+        meta["mean_type"] = StatisticMeanType.ARITHMETIC
         meta["unit_class"] = SensorDeviceClass.ENERGY
         meta["unit_of_measurement"] = UnitOfEnergy.KILO_WATT_HOUR
         return meta
@@ -144,7 +151,7 @@ class Sensor(
             partial_sum = sum([x.state for x in collection])
             accumulated = accumulated + partial_sum
 
-            dt = datetime.fromtimestamp(block_ts).replace(tzinfo=ZoneInfo("UTC"))
+            dt = datetime.fromtimestamp(block_ts, tz=UTC)
 
             ret.append(
                 StatisticData(

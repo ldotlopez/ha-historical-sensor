@@ -37,7 +37,7 @@ LOGGER = logging.getLogger(__name__)
 
 
 class HistoricalSensor(SensorEntity):
-    UPDATE_INTERVAL = timedelta(seconds=30)
+    UPDATE_INTERVAL = timedelta(hours=1)
 
     """The HistoricalSensor class provides:
 
@@ -173,9 +173,9 @@ class HistoricalSensor(SensorEntity):
         async_add_external_statistics(self.hass, statistics_metadata, statistics_data)
 
         n_statistics_data = len(statistics_data)
-        LOGGER.info(f"{self.entity_id}: added {n_statistics_data} statistics points")
-        LOGGER.info(f"{self.entity_id}:      start={latest_statistic_data}")
-        LOGGER.info(f"{self.entity_id}:      meta={statistics_metadata}")
+        LOGGER.debug(f"{self.entity_id}: added {n_statistics_data} statistics points")
+        LOGGER.debug(f"{self.entity_id}:      start={latest_statistic_data}")
+        LOGGER.debug(f"{self.entity_id}:      meta={statistics_metadata}")
 
         return statistics_data
 

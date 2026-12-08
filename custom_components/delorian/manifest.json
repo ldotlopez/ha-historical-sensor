@@ -12,7 +12,7 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/ldotlopez/ha-historical-sensor/issues",
   "requirements": [
-    "homeassistant-historical-sensor==3.0.0a5"
+    "homeassistant-historical-sensor==3.0.0"
   ],
-  "version": "3.0.0a5"
+  "version": "3.0.0"
 }
