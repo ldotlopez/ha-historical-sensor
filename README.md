@@ -217,7 +217,7 @@ A. No. The library handles this automatically:
 
 ### Breaking Changes
 
-1. **`HistoricalState` parameter renamed**: `ts` → `timestamp` (but `ts` still works for backward compatibility)
+1. **`HistoricalState` parameter renamed**: `ts` → `timestamp` (`ts` is no longer accepted)
 
 2. **`group_by_interval` parameter fixed**: `granurality` → `granularity` (typo fix)
 
@@ -232,9 +232,8 @@ A. No. The library handles this automatically:
 # Before (v2.x)
 HistoricalState(state=value, ts=timestamp)
 
-# After (v3.x) - both work, but timestamp is preferred
+# After (v3.x)
 HistoricalState(state=value, timestamp=timestamp)
-HistoricalState(state=value, ts=timestamp)  # Still supported
 
 # Before (v2.x)
 group_by_interval(states, granurality=3600)
